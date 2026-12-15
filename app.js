@@ -74,6 +74,8 @@ el("pinForm").addEventListener("submit", event => {
   pin.setCustomValidity("Нууц код буруу байна"); pin.reportValidity(); pin.addEventListener("input", () => pin.setCustomValidity(""), { once: true });
 });
 el("lockAdmin").addEventListener("click", () => { el("editorScreen").hidden = true; el("pinScreen").hidden = false; });
+el("closeEditor").addEventListener("click", closeAdmin);
+document.addEventListener("keydown", event => { if (event.key === "Escape" && !el("adminModal").hidden) closeAdmin(); });
 el("editorScreen").addEventListener("submit", event => {
   event.preventDefault(); const form = event.currentTarget;
   ["reportDate", "totalDevices", "activeDevices", "offDevices"].forEach(key => data[key] = key === "reportDate" ? form.elements[key].value : Number(form.elements[key].value));

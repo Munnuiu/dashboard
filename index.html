@@ -97,7 +97,7 @@
           <p class="hint">Туршилтын код: <b>2026</b> — үүнийг app.js файлаас сольж болно.</p>
         </div>
         <form id="editorScreen" hidden>
-          <div class="editor-head"><div><p class="section-kicker">ADMIN CONTROL</p><h2>Мэдээлэл засах</h2></div><button class="text-button" id="lockAdmin" type="button">Түгжих</button></div>
+          <div class="editor-head"><div><p class="section-kicker">ADMIN CONTROL</p><h2>Мэдээлэл засах</h2></div><div class="editor-actions"><button class="text-button" id="lockAdmin" type="button">Түгжих</button><button class="text-button close-editor" id="closeEditor" type="button">Хаах</button></div></div>
           <p class="modal-copy">Хадгалах товч дармагц dashboard шууд шинэчлэгдэнэ. Өөрчлөлт энэ браузерт хадгалагдана.</p>
           <div class="form-grid">
             <label>Тайлангийн огноо<input name="reportDate" type="date" required /></label>
@@ -106,7 +106,7 @@
             <label>Унтарсан төхөөрөмж<input name="offDevices" type="number" min="0" required /></label>
           </div>
           <div class="form-section"><span>Дүүрэг тус бүрийн мэдээлэл</span><div class="district-inputs" id="districtInputs"></div></div>
-          <button class="primary save" type="submit">Өөрчлөлтийг хадгалах</button>
+          <div class="editor-footer"><span>Esc дарж хааж болно</span><button class="primary save" type="submit">Өөрчлөлтийг хадгалах</button></div>
         </form>
       </section>
     </div>
