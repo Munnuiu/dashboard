@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="mn">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#08111f" />
+    <title>Pulse — Шуурхай мэдээллийн самбар</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="overrides.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar">
+        <a class="brand" href="#overview" aria-label="Pulse dashboard">
+          <span class="brand-mark"><i></i><i></i><i></i></span>
+          <span>PULSE</span>
+        </a>
+        <nav>
+          <a class="nav-link active" href="#overview"><span>▦</span> Ерөнхий</a>
+          <a class="nav-link" href="#performance"><span>↗</span> Гүйцэтгэл</a>
+          <a class="nav-link" href="#breakdown"><span>◫</span> Ангилал</a>
+        </nav>
+        <div class="sidebar-bottom">
+          <div class="live-status"><b></b> Шууд мэдээлэл</div>
+          <button class="admin-button" id="openAdmin"><span>⚙</span> Удирдлага</button>
+        </div>
+      </aside>
+
+      <main>
+        <header class="topbar">
+          <button class="mobile-menu" id="mobileMenu" aria-label="Цэс">☰</button>
+          <div>
+            <p class="eyebrow">ТХҮТ ОНӨААТҮГ · ШУУРХАЙ МЭДЭЭ</p>
+            <h1>Угаарын хийн хяналтын самбар</h1>
+          </div>
+          <div class="date-pill" id="dateLabel"></div>
+        </header>
+
+        <section class="hero" id="overview">
+          <div>
+            <p class="hero-label">НИЙТ ТӨХӨӨРӨМЖТЭЙ ӨРХ</p>
+            <div class="hero-value" id="revenueValue">₮ 0</div>
+            <div class="growth"><span>✓</span> <strong id="activeRate">0%</strong> <span class="muted">идэвхтэй ажиллаж байна</span></div>
+          </div>
+          <div class="hero-art" aria-hidden="true">
+            <div class="orb orb-one"></div><div class="orb orb-two"></div>
+            <svg viewBox="0 0 320 128" preserveAspectRatio="none"><path d="M0 105 C30 101 37 82 62 84 S92 110 116 83 S148 89 166 61 S204 83 222 49 S250 61 275 29 S302 38 320 5" fill="none" stroke="currentColor" stroke-width="3"/></svg>
+          </div>
+        </section>
+
+        <section class="metric-grid" id="performance">
+          <article class="metric-card blue"><div class="metric-icon">◉</div><p>ИДЭВХТЭЙ ТӨХӨӨРӨМЖ</p><h2 id="activeValue">0</h2><span class="metric-delta up" id="activeChange">0% нийтээс</span></article>
+          <article class="metric-card orange"><div class="metric-icon">◈</div><p>УНТАРСАН ТӨХӨӨРӨМЖ</p><h2 id="offValue">0</h2><span class="metric-delta down" id="offChange">0% нийтээс</span></article>
+          <article class="metric-card violet"><div class="metric-icon">◌</div><p>СЭРЭМЖЛҮҮЛЭГ</p><h2 id="alertsValue">0</h2><span class="metric-delta down">СО агууламж өссөн</span></article>
+          <article class="metric-card green"><div class="metric-icon">◎</div><p>ГЭРЭЭР ОЧИЖ АЖИЛЛАСАН</p><h2 id="visitsValue">0</h2><span class="metric-delta up">Дуудлагын дагуу</span></article>
+        </section>
+
+        <section class="content-grid" id="breakdown">
+          <article class="panel chart-panel">
+            <div class="panel-heading"><div><p class="section-kicker">СЭРЭМЖЛҮҮЛЭГ</p><h2>Дүүрэг тус бүрээр</h2></div><span class="legend"><i></i> Сэрэмжлүүлэг</span></div>
+            <div class="chart-wrap">
+              <div class="y-axis" id="yAxis"><span>0</span></div>
+              <svg class="line-chart" viewBox="0 0 640 228" preserveAspectRatio="none" role="img" aria-label="Дүүргүүдийн сэрэмжлүүлгийн график">
+                <defs><linearGradient id="chartFill" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#536dfe" stop-opacity=".28"/><stop offset="100%" stop-color="#536dfe" stop-opacity="0"/></linearGradient></defs>
+                <g class="grid-lines"><path d="M0 8H640M0 59H640M0 110H640M0 161H640M0 212H640"/></g>
+                <path id="areaPath" fill="url(#chartFill)" d=""/>
+                <path id="linePath" fill="none" stroke="#536dfe" stroke-linecap="round" stroke-linejoin="round" stroke-width="4" d=""/>
+                <g id="chartDots"></g>
+              </svg>
+              <div class="x-axis" id="districtAxis"></div>
+            </div>
+          </article>
+          <article class="panel goals-panel">
+            <div class="panel-heading"><div><p class="section-kicker">ТӨХӨӨРӨМЖИЙН ТӨЛӨВ</p><h2>Идэвхжил</h2></div><span class="more">•••</span></div>
+            <div class="ring" id="goalRing"><div><strong id="goalPercent">0%</strong><span>идэвхтэй</span></div></div>
+            <div class="goal-copy"><div><span>Нийт төхөөрөмж</span><strong id="goalTarget">0</strong></div><div><span>Унтарсан</span><strong id="goalRemaining">0</strong></div></div>
+          </article>
+        </section>
+
+        <section class="panel sources-panel">
+          <div class="panel-heading"><div><p class="section-kicker">ДҮҮРГИЙН ШУУРХАЙ МЭДЭЭ</p><h2>Дуудлага ба анхааруулга</h2></div><span class="muted small">Тухайн тайлант хугацааны дүн</span></div>
+          <div class="table-wrap" id="districtTableWrap"></div>
+        </section>
+      </main>
+    </div>
+
+    <div class="modal-backdrop" id="adminModal" hidden>
+      <section class="admin-modal" role="dialog" aria-modal="true" aria-labelledby="adminTitle">
+        <button class="close" id="closeAdmin" aria-label="Хаах">×</button>
+        <div id="pinScreen">
+          <p class="section-kicker">ADMIN CONTROL</p><h2 id="adminTitle">Удирдлагын хэсэг</h2>
+          <p class="modal-copy">Тоон мэдээллийг шинэчлэхийн тулд admin нууц кодоо оруулна уу.</p>
+          <form id="pinForm"><input id="pinInput" inputmode="numeric" type="password" placeholder="Нууц код" autocomplete="current-password" required /><button class="primary" type="submit">Нээх</button></form>
+          <p class="hint">Туршилтын код: <b>2026</b> — үүнийг app.js файлаас сольж болно.</p>
+        </div>
+        <form id="editorScreen" hidden>
+          <div class="editor-head"><div><p class="section-kicker">ADMIN CONTROL</p><h2>Мэдээлэл засах</h2></div><button class="text-button" id="lockAdmin" type="button">Түгжих</button></div>
+          <p class="modal-copy">Хадгалах товч дармагц dashboard шууд шинэчлэгдэнэ. Өөрчлөлт энэ браузерт хадгалагдана.</p>
+          <div class="form-grid">
+            <label>Тайлангийн огноо<input name="reportDate" type="date" required /></label>
+            <label>Нийт төхөөрөмжтэй өрх<input name="totalDevices" type="number" min="0" required /></label>
+            <label>Идэвхтэй төхөөрөмж<input name="activeDevices" type="number" min="0" required /></label>
+            <label>Унтарсан төхөөрөмж<input name="offDevices" type="number" min="0" required /></label>
+          </div>
+          <div class="form-section"><span>Дүүрэг тус бүрийн мэдээлэл</span><div class="district-inputs" id="districtInputs"></div></div>
+          <button class="primary save" type="submit">Өөрчлөлтийг хадгалах</button>
+        </form>
+      </section>
+    </div>
+    <div class="toast" id="toast" role="status">Амжилттай хадгаллаа</div>
+    <script src="app.js"></script>
+  </body>
+</html>
